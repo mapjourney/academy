@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAP | درس اول</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ec;color:#14213d;font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+.w{max-width:480px;margin:auto}header{background:#0f2344;color:#fff;text-align:center;padding:28px 20px;border-radius:0 0 28px 28px}
+main{padding:20px 18px 40px}h1{font-size:28px;line-height:1.7;margin:8px 0}h2{font-size:18px}
+.g{color:#e8c36a;font-weight:700}.c{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}.y{background:#fbf0d3;border-radius:16px;padding:14px 16px;text-align:center}
+.btn{display:block;width:100%;text-align:center;background:#0f2344;color:#fff;border:0;border-radius:28px;padding:13px;margin-top:16px;font:700 17px Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.btn:disabled{background:#b9bcc4;cursor:default}video{display:block;width:100%;aspect-ratio:9/16;max-height:75vh;border-radius:18px;background:#1c3560}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="g" dir="ltr">MAP | MINI COURSE 01</div><div>درس اول از هفت</div><h1>چگونه از شرایط فعلی خود فرصت اقتصادی بسازیم؟</h1></header>
+<main>
+<video src="lesson1.mp4" controls playsinline preload="metadata"></video>
+<h2>فکر می‌کنید برای شروع باید سرمایه، مدرک یا مهارت خاصی داشته باشید؟</h2>
+<p>بیشتر ما وقتی به درآمد تازه فکر می‌کنیم، اول سراغ نداشته‌ها می‌رویم: پول ندارم، مغازه ندارم، محصول ندارم. بیایید زاویه نگاه را عوض کنیم و بپرسیم: <b>«همین حالا چه امکانی در اطرافم هست؟»</b></p>
+<p>وقت آزاد، موبایل، آشنایان، محله‌ای که می‌شناسید و حتی تجربه‌های روزمره می‌توانند نقطه شروع باشند. ابزارهای امروز، به‌ویژه هوش مصنوعی، کمک می‌کنند فرصت را سریع‌تر بررسی و معرفی کنید.</p>
+<div class="c"><b>محصول و سرمایه فروشگاه آنلاین ندارید؟</b><br>از پلتفرم‌هایی که همکاری در فروش دارند استفاده کنید. شرایط و پورسانت را پیش از شروع بخوانید.</div>
+<div class="c"><b>تولیدکنندگان محلی را می‌شناسید؟</b><br>محصولاتشان را معرفی کنید و برای هر سفارش سهم توافق‌شده بگیرید.</div>
+<div class="c"><b>آرایشگر هستید؟</b><br>سؤال‌های پرتکرار مشتریان را به راهنمای مراقبت مو و مشاوره آنلاین تبدیل کنید.</div>
+<p class="y">شاید فقط لازم باشد یاد بگیرید چطور از امکانات امروز، برای ساختن فرصت‌های فردا استفاده کنید.</p>
+<label class="c" style="display:block;text-align:center"><input type="checkbox" id="seen"> ویدیو را دیدم</label>
+<button class="btn" id="next" disabled>🔒 رفتن به درس دوم</button>
+<p id="note" style="text-align:center">پس از تماشای ویدیو و تأیید، باز می‌شود</p>
+</main>
+<script>
+var s=document.getElementById('seen'),n=document.getElementById('next');
+s.onchange=function(){n.disabled=!s.checked;n.textContent=(s.checked?'':'🔒 ')+'رفتن به درس دوم'};
+n.onclick=function(){document.getElementById('note').textContent='درس دوم به‌زودی اضافه می‌شود.'};
+</script>
+</div>
+</body>
+</html>
