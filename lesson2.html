@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درس دوم | MAP Academy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#14233c;font:17px/2 Vazirmatn,Tahoma,sans-serif}
+header{background:#0d2144;color:#fff;text-align:center;padding:28px 16px}
+header b{color:#e8b54a;display:block}
+h1{font-size:24px;margin:8px 0 0;line-height:1.7}
+h2{font-size:20px;margin:28px 0 8px;color:#0d2144}
+main{max-width:640px;margin:auto;padding:16px}
+video{display:block;width:100%;max-width:340px;margin:auto;border-radius:14px;background:#000}
+.box{background:#fff;border-radius:14px;padding:4px 16px;margin:14px 0}
+.q{font-weight:700;border-right:4px solid #e8b54a;padding-right:12px;margin-top:28px}
+label{display:flex;gap:10px;align-items:center;margin:28px 0 12px;font-weight:700}
+input{width:22px;height:22px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:#0d2144;color:#fff;font:700 17px Vazirmatn,Tahoma,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn:disabled{background:#a9b1c0;cursor:default}
+#locked{display:none;text-align:center;padding:48px 16px}
+</style>
+</head>
+<body>
+<header><b>MINI COURSE 01 | درس دوم</b><h1>چگونه یک ایده شغلی جدید پیدا کنیم؟</h1></header>
+
+<main id="locked">
+<h2>🔒 این درس هنوز قفل است</h2>
+<p>اول درس اول را ببینید و تیک تأیید را بزنید.</p>
+<a class="btn" href="lesson1.html">رفتن به درس اول</a>
+</main>
+
+<main id="content">
+<video src="lesson2.mp4" controls playsinline preload="metadata"></video>
+<h2>موفقیت راز ندارد، راه دارد</h2>
+<p>«علاقه ندارم»، «مهارتی بلد نیستم»، «نمی‌دانم از کجا شروع کنم»… لازم نیست از اول جواب را بدانید. علاقه گاهی بعد از امتحان کردن پیدا می‌شود. از سه سؤال شروع کنید: دیگران برای چه کاری از شما کمک می‌خواهند؟ اطرافیانتان از چه گلایه دارند؟ حاضرید یک هفته چه چیزی را امتحان کنید؟</p>
+
+<h2>چند ایده کوچک</h2>
+<ul>
+<li>منوی هفتگی غذای خانگی برای کارمندان</li>
+<li>عکس و ویدیوی محصول برای مغازه‌های محله</li>
+<li>پاسخ به مشتریان خارجی با دانستن زبان</li>
+<li>تنظیم وقت و پیگیری پیام‌ها برای کسب‌وکارهای کوچک</li>
+</ul>
+
+<h2>سه تجربه واقعی</h2>
+<div class="box"><p><b>قهوه بهتر:</b> ملیتا بنتس، زنی خانه‌دار در آلمان، از تلخی و تفاله قهوه ناراضی بود. با کاغذ خشک‌کن دفتر پسرش فیلتر ساخت و آن را در سال ۱۹۰۸ ثبت کرد.</p></div>
+<div class="box"><p><b>اتاق خالی:</b> دو جوان در سان‌فرانسیسکو برای پرداخت اجاره، چند تشک بادی را به شرکت‌کنندگان یک همایش اجاره دادند. این شروع Airbnb بود.</p></div>
+<div class="box"><p><b>مشکل لباس:</b> سارا بلیکلی، فروشنده دستگاه فکس، پایین جوراب‌شلواری‌اش را برید تا زیر شلوار سفید بپوشد. از همین ایده برند Spanx ساخته شد.</p></div>
+
+<h2>هوش مصنوعی، اهرم ایده شما</h2>
+<p>اهرم یعنی با همان توان، کار بیشتری انجام دهید. هوش مصنوعی می‌تواند کمک کند ایده‌ها را کنار هم بگذارید، نیاز مشتری را بهتر بشناسید و نمونه اولیه کارتان را سریع‌تر بسازید. مثلاً آشپز خانگی با آن منو و متن تبلیغ می‌نویسد. شناخت آدم‌ها و امتحان کردن ایده همچنان با شماست.</p>
+
+<p class="q">کدام مشکل کوچک را هر روز می‌بینید و از کنارش رد می‌شوید؟</p>
+
+<label><input type="checkbox" id="done"> ویدیو را دیدم و درس را خواندم</label>
+<button class="btn" id="next" disabled>رفتن به درس سوم</button>
+<p id="soon" hidden>✅ ثبت شد. درس سوم به‌زودی اضافه می‌شود.</p>
+</main>
+
+<script>
+var NEXT_READY = false; // بعد از آپلود lesson3.html این را true کنید
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(get('map_l1')!=='1'){
+  document.getElementById('content').style.display='none';
+  document.getElementById('locked').style.display='block';
+}
+var done=document.getElementById('done'),next=document.getElementById('next'),soon=document.getElementById('soon');
+function update(){
+  next.disabled=!(done.checked&&NEXT_READY);
+  soon.hidden=!(done.checked&&!NEXT_READY);
+  set('map_l2',done.checked?'1':'0');
+}
+done.checked=get('map_l2')==='1';
+done.onchange=update;
+next.onclick=function(){location.href='lesson3.html'};
+update();
+</script>
+</body>
+</html>
