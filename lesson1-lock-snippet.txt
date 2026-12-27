@@ -1,0 +1,15 @@
+<div style="max-width:640px;margin:24px auto;padding:16px;text-align:center" dir="rtl">
+  <label><input type="checkbox" id="l1done"> ویدیو را دیدم و درس اول را خواندم</label><br><br>
+  <button id="l2btn" disabled style="padding:14px 24px;font:inherit">رفتن به درس دوم</button>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('l1done'),b=document.getElementById('l2btn');
+  c.onchange=function(){
+    b.disabled=!c.checked;
+    try{localStorage.setItem('map_l1',c.checked?'1':'0')}catch(e){}
+  };
+  c.onchange();
+  b.onclick=function(){location.href='lesson2.html'};
+})();
+</script>
