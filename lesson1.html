@@ -31,9 +31,17 @@ main{padding:20px 18px 40px}h1{font-size:28px;line-height:1.7;margin:8px 0}h2{fo
 <p id="note" style="text-align:center">پس از تماشای ویدیو و تأیید، باز می‌شود</p>
 </main>
 <script>
-var s=document.getElementById('seen'),n=document.getElementById('next');
-s.onchange=function(){n.disabled=!s.checked;n.textContent=(s.checked?'':'🔒 ')+'رفتن به درس دوم'};
-n.onclick=function(){document.getElementById('note').textContent='درس دوم به‌زودی اضافه می‌شود.'};
+var s=document.getElementById('seen'),n=document.getElementById('next'),note=document.getElementById('note');
+function update(){
+  n.disabled=!s.checked;
+  n.textContent=(s.checked?'':'🔒 ')+'رفتن به درس دوم';
+  note.hidden=s.checked;
+  try{localStorage.setItem('map_l1',s.checked?'1':'0')}catch(e){}
+}
+try{s.checked=localStorage.getItem('map_l1')==='1'}catch(e){}
+s.onchange=update;
+n.onclick=function(){location.href='lesson2.html'};
+update();
 </script>
 </div>
 </body>
