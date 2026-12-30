@@ -6,23 +6,23 @@
 <title>درس هفتم: از یادگیری تا ساخت آینده</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d2344;--gold:#e0ad45;--bg:#f5f7fb;--card:#fff;--ink:#1c2637;--line:#dbe1ec;color-scheme:light dark}
+:root{--navy:#102446;--gold:#e8c36a;--bg:#f3f1ec;--card:#fff;--ink:#1c2637;--line:#dbe1ec;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0a1426;--card:#122038;--ink:#e8edf6;--line:#263753}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}
-header{background:#0d2344;color:#fff;text-align:center;padding:32px 20px}
+header{background:#102446;color:#fff;text-align:center;padding:26px 16px;border-radius:0 0 40px 40px}
 header p{margin:0;color:var(--gold)}
 h1{margin:6px 0 0;font-size:1.6rem;line-height:1.6}
 main{max-width:640px;margin:auto;padding:20px}
 h2{font-size:1.2rem;margin:32px 0 8px;line-height:1.7}
 video{width:100%;max-width:360px;aspect-ratio:9/16;display:block;margin:0 auto 24px;background:#000;border-radius:14px}
 .lead{background:var(--card);border-right:4px solid var(--gold);padding:4px 16px;border-radius:8px}
-.lock{background:#0d2344;color:#fff;border:2px solid var(--gold);border-radius:18px;padding:24px 20px;margin:36px 0;text-align:center}
+.lock{background:#102446;color:#fff;border:2px solid var(--gold);border-radius:18px;padding:24px 20px;margin:36px 0;text-align:center}
 .lock svg{width:52px;height:52px;fill:none;stroke:var(--gold);stroke-width:2}
 .lock h2{margin:8px 0 14px;color:#fff}
 label{display:flex;gap:12px;text-align:right;align-items:flex-start;cursor:pointer;background:#ffffff14;border-radius:12px;padding:14px}
-input{width:22px;height:22px;margin-top:6px;flex:none;accent-color:#e0ad45}
-button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;font:800 1.05rem Vazirmatn,Tahoma,sans-serif;background:var(--gold);color:#0d2344;cursor:pointer}
+input{width:22px;height:22px;margin-top:6px;flex:none;accent-color:#e8c36a}
+button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;font:800 1.05rem Vazirmatn,Tahoma,sans-serif;background:var(--gold);color:#102446;cursor:pointer}
 button:disabled{background:#56657f;color:#d5dbe6;cursor:not-allowed}
 .note{font-size:.85rem;margin:10px 0 0;color:#c9d3e6}
 </style>
@@ -32,7 +32,8 @@ button:disabled{background:#56657f;color:#d5dbe6;cursor:not-allowed}
   <p>MAP | مینی‌دوره اول، درس هفتم</p>
   <h1>از یادگیری تا ساخت آینده</h1>
 </header>
-<main>
+<main id="locked" style="display:none;text-align:center"><p>🔒 ابتدا درس ششم را کامل کنید.</p><p><a href="lesson6.html" style="color:inherit">رفتن به درس ششم</a></p></main>
+<main id="content">
   <video controls playsinline preload="metadata" src="lesson7.mp4"></video>
 
   <p>شش درس را پشت سر گذاشتید: دیدن فرصت‌ها، پیدا کردن ایده، توسعه کار، کمک گرفتن از هوش مصنوعی، مارکتینگ و مدل‌های درآمد.</p>
@@ -67,8 +68,11 @@ button:disabled{background:#56657f;color:#d5dbe6;cursor:not-allowed}
     <button id="go" disabled>درخواست شروع مینی‌دوره دوم</button>
     <p class="note" id="hint" aria-live="polite">برای باز شدن قفل، جمله بالا را تأیید کنید.</p>
   </section>
+<p style="text-align:center"><a href="lesson6.html" style="color:inherit">بازگشت به درس ششم</a></p>
 </main>
 <script>
+var ok=false;try{ok=localStorage.getItem("map_l6_watched")==="1"}catch(e){ok=true}
+if(!ok){document.getElementById("content").style.display="none";document.getElementById("locked").style.display="block"}
 // آدرس فرم ثبت درخواست
 var MINI2_URL = "form.html";
 var agree = document.getElementById("agree"), go = document.getElementById("go");
