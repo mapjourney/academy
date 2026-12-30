@@ -1,37 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>درس پنجم | MAP</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#0d2147;--gold:#c9952e;--bg:#f5f7fb;--card:#fff;--ink:#1c2538}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--navy:#081530;--bg:#0f1420;--card:#192032;--ink:#e8ecf5}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
-header{background:var(--navy);color:#fff;text-align:center;padding:28px 18px;border-bottom:4px solid var(--gold)}
-h1{margin:4px 0 0;font-size:1.6rem}
-main{max-width:640px;margin:auto;padding:16px}
-section{background:var(--card);border-radius:12px;padding:6px 18px;margin-bottom:14px}
-h2{font-size:1.15rem;border-right:4px solid var(--gold);padding-right:10px}
-video{width:100%;max-height:75vh;border-radius:12px;background:#000}
-label{display:flex;gap:10px;align-items:center;margin:16px 0}
-input{width:22px;height:22px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#1c2538;font:800 1.05rem Vazirmatn,Tahoma,sans-serif;cursor:pointer}
-button:disabled{background:#8b93a5;cursor:not-allowed}
-a{color:inherit}
+body{margin:0;background:#f3f1ec;color:#1c2433;font:16px/2 Vazirmatn,Tahoma,sans-serif}
+header{background:#102446;color:#fff;text-align:center;padding:26px 16px;border-radius:0 0 40px 40px}
+header b{color:#e8c36a}
+h1{font-size:22px;margin:6px 0 0}
+main{max-width:640px;margin:auto;padding:14px}
+section{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;color:#102446;margin:0 0 8px}
+video{width:100%;max-width:340px;display:block;margin:auto;border-radius:12px;background:#000;aspect-ratio:9/16}
+ul{padding-right:20px;margin:0}
+label{display:block;border:1px solid #d5dbe6;border-radius:10px;padding:8px 12px;margin:8px 0}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:700 16px Vazirmatn,Tahoma;background:#e8c36a;color:#102446;text-align:center;text-decoration:none}
+button:disabled{background:#c9ced8;color:#6b7280}
+#locked{display:none}
 </style>
 </head>
 <body>
-<header>
-  <div>MAP | درس پنجم</div>
-  <h1>بهترین محصول، بدون مشتری</h1>
-</header>
-<main>
-  <video controls playsinline preload="metadata" src="lesson5.mp4"></video>
-
-  <section>
+<header><b>MAP · MINI COURSE 01</b><h1>درس پنجم: بهترین محصول، بدون مشتری</h1></header>
+<main id="locked"><section><p>🔒 ابتدا درس چهارم را کامل کنید.</p><a class="btn" href="lesson4.html">رفتن به درس چهارم</a></section></main>
+<main id="content">
+<section><video id="v" src="lesson5.mp4" controls playsinline preload="metadata"></video></section>
+<section>
     <p>فرض کن بهترین همبرگر دنیا را درست می‌کنی. اگر نتوانی آن را بفروشی، فقط یک همبرگر تولید کرده‌ای. اما اگر بتوانی سیستم فروش بسازی، می‌توانی مک‌دونالد شوی.</p>
     <p>برادران مک‌دونالد رستوران موفقی داشتند، ولی ری کراک با سیستم فرنچایز آن را جهانی کرد. تولید مهم است، اما بدون بازاریابی و بازارسازی، بهترین محصول هم دیده نمی‌شود.</p>
     <p>امروز لازم نیست حتماً محصولی از خودت داشته باشی. خیلی‌ها با معرفی و فروش محصولات دیگران درآمد دارند.</p>
@@ -65,21 +61,36 @@ a{color:inherit}
     <p><b>تو چه چیزی را می‌توانی به چه کسی برسانی؟</b></p>
   </section>
 
-  <label><input type="checkbox" id="seen"> ویدئو را تا آخر دیدم</label>
-  <button id="next" disabled>🔒 رفتن به درس ششم</button>
-  <p><a href="lesson4.html">بازگشت به درس چهارم</a></p>
+  <section><h2>اول کدام مهارت را تمرین می‌کنید؟</h2>
+<label><input type="radio" name="q"> شناخت مشتری</label>
+<label><input type="radio" name="q"> تولید محتوا</label>
+<label><input type="radio" name="q"> ارتباط و پیگیری</label>
+<label><input type="radio" name="q"> کار با ابزارها</label>
+<p id="s">🔒 ویدیو را ببینید و یک گزینه را انتخاب کنید.</p>
+<button id="n" disabled>درس ششم 🔒</button>
+</section>
+<p style="text-align:center"><a href="lesson4.html">بازگشت به درس چهارم</a></p>
 </main>
 <script>
-const seen = document.getElementById('seen'), next = document.getElementById('next');
-function update(){
-  next.disabled = !seen.checked;
-  next.textContent = (seen.checked ? '🔓' : '🔒') + ' رفتن به درس ششم';
-  try { localStorage.setItem('map_lesson5_done', seen.checked ? '1' : ''); } catch(e) {}
+var NEXT_READY=false; // بعد از آپلود lesson6.html این را true کنید
+const $=id=>document.getElementById(id),v=$('v'),n=$('n'),s=$('s');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,x){try{localStorage.setItem(k,x)}catch(e){}}
+if(get('map_l4_watched')!=='1'){$('content').style.display='none';$('locked').style.display='block'}
+let watched=get('map_l5_watched')==='1',picked=false,sec=0,last=0;
+function check(){
+ if(!(watched&&picked))return;
+ n.disabled=!NEXT_READY;
+ n.textContent=NEXT_READY?'درس ششم ←':'درس ششم';
+ s.textContent=NEXT_READY?'✅ درس ششم باز شد.':'✅ ثبت شد. درس ششم به‌زودی اضافه می‌شود.';
 }
-try { seen.checked = localStorage.getItem('map_lesson5_done') === '1'; } catch(e) {}
-seen.addEventListener('change', update);
-next.addEventListener('click', () => location.href = 'lesson6.html');
-update();
+v.addEventListener('timeupdate',()=>{
+ const d=v.currentTime-last;last=v.currentTime;
+ if(d>0&&d<1.5)sec+=d;
+ if(!watched&&v.duration&&sec>=v.duration*0.85){watched=true;set('map_l5_watched','1');check()}
+});
+document.querySelectorAll('[name=q]').forEach(r=>r.onchange=()=>{picked=true;check()});
+n.onclick=()=>location.href='lesson6.html';
 </script>
 </body>
 </html>
