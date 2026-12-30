@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درس پنجم | MAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0d2147;--gold:#c9952e;--bg:#f5f7fb;--card:#fff;--ink:#1c2538}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--navy:#081530;--bg:#0f1420;--card:#192032;--ink:#e8ecf5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+header{background:var(--navy);color:#fff;text-align:center;padding:28px 18px;border-bottom:4px solid var(--gold)}
+h1{margin:4px 0 0;font-size:1.6rem}
+main{max-width:640px;margin:auto;padding:16px}
+section{background:var(--card);border-radius:12px;padding:6px 18px;margin-bottom:14px}
+h2{font-size:1.15rem;border-right:4px solid var(--gold);padding-right:10px}
+video{width:100%;max-height:75vh;border-radius:12px;background:#000}
+label{display:flex;gap:10px;align-items:center;margin:16px 0}
+input{width:22px;height:22px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#1c2538;font:800 1.05rem Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+button:disabled{background:#8b93a5;cursor:not-allowed}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div>MAP | درس پنجم</div>
+  <h1>بهترین محصول، بدون مشتری</h1>
+</header>
+<main>
+  <video controls playsinline preload="metadata" src="lesson5.mp4"></video>
+
+  <section>
+    <p>فرض کن بهترین همبرگر دنیا را درست می‌کنی. اگر نتوانی آن را بفروشی، فقط یک همبرگر تولید کرده‌ای. اما اگر بتوانی سیستم فروش بسازی، می‌توانی مک‌دونالد شوی.</p>
+    <p>برادران مک‌دونالد رستوران موفقی داشتند، ولی ری کراک با سیستم فرنچایز آن را جهانی کرد. تولید مهم است، اما بدون بازاریابی و بازارسازی، بهترین محصول هم دیده نمی‌شود.</p>
+    <p>امروز لازم نیست حتماً محصولی از خودت داشته باشی. خیلی‌ها با معرفی و فروش محصولات دیگران درآمد دارند.</p>
+  </section>
+
+  <section>
+    <h2>سه نمونه</h2>
+    <ul>
+      <li>Airbnb صاحب بیشتر خانه‌هایی نیست که اجاره می‌دهد؛ مهمان و میزبان را به هم می‌رساند.</li>
+      <li>در افیلیت مارکتینگ، محصول دیگران را معرفی می‌کنی و از فروش پورسانت می‌گیری.</li>
+      <li>یک خیاط با نمایش «قبل و بعد» کارهایش در اینستاگرام می‌تواند مشتری‌هایی فراتر از محله‌اش پیدا کند.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>بازاریابی را می‌شود یاد گرفت</h2>
+    <ul>
+      <li><b>شناخت مشتری:</b> چه کسی است و چه مشکلی دارد؟</li>
+      <li><b>تولید محتوا:</b> با متن، عکس یا ویدئویی ساده چیز مفیدی به او بگو.</li>
+      <li><b>ارتباط و پیگیری:</b> خوب گوش بده و سر قولت بمان.</li>
+      <li><b>کار با ابزارها:</b> از هوش مصنوعی و اتومیشن کمک بگیر.</li>
+    </ul>
+    <p>هوش مصنوعی دستیار توست، ولی اعتماد را خودت می‌سازی؛ و این اعتماد باید کاملاً واقعی باشد.</p>
+  </section>
+
+  <section>
+    <h2>برای خودت یک منتور پیدا کن</h2>
+    <p>کسی که این راه را رفته، نتیجه‌اش قابل بررسی است و صادقانه راهنمایی‌ات می‌کند.</p>
+    <h2>ایده برای شروع</h2>
+    <p>یک محصول یا مهارت انتخاب کن و از هوش مصنوعی بخواه مشتری احتمالی‌اش را توصیف کند و سه پست برای او پیشنهاد دهد.</p>
+    <p><b>تو چه چیزی را می‌توانی به چه کسی برسانی؟</b></p>
+  </section>
+
+  <label><input type="checkbox" id="seen"> ویدئو را تا آخر دیدم</label>
+  <button id="next" disabled>🔒 رفتن به درس ششم</button>
+  <p><a href="lesson4.html">بازگشت به درس چهارم</a></p>
+</main>
+<script>
+const seen = document.getElementById('seen'), next = document.getElementById('next');
+function update(){
+  next.disabled = !seen.checked;
+  next.textContent = (seen.checked ? '🔓' : '🔒') + ' رفتن به درس ششم';
+  try { localStorage.setItem('map_lesson5_done', seen.checked ? '1' : ''); } catch(e) {}
+}
+try { seen.checked = localStorage.getItem('map_lesson5_done') === '1'; } catch(e) {}
+seen.addEventListener('change', update);
+next.addEventListener('click', () => location.href = 'lesson6.html');
+update();
+</script>
+</body>
+</html>
