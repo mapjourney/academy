@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ششم | MAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ec;color:#1c2433;font:16px/2 Vazirmatn,Tahoma,sans-serif}
+header{background:#102446;color:#fff;text-align:center;padding:26px 16px;border-radius:0 0 40px 40px}
+header b{color:#e8c36a}
+h1{font-size:22px;margin:6px 0 0}
+main{max-width:640px;margin:auto;padding:14px}
+section{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;color:#102446;margin:0 0 8px}
+video{width:100%;max-width:340px;display:block;margin:auto;border-radius:12px;background:#000;aspect-ratio:9/16}
+ul{padding-right:20px;margin:0}
+label{display:block;border:1px solid #d5dbe6;border-radius:10px;padding:8px 12px;margin:8px 0}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:700 16px Vazirmatn,Tahoma;background:#e8c36a;color:#102446;text-align:center;text-decoration:none}
+button:disabled{background:#c9ced8;color:#6b7280}
+#locked{display:none}
+</style>
+</head>
+<body>
+<header><b>MAP · MINI COURSE 01</b><h1>درس ششم: از چه راه‌هایی می‌شود درآمد داشت؟</h1></header>
+<main id="locked"><section><p>🔒 ابتدا درس پنجم را کامل کنید.</p><a class="btn" href="lesson5.html">رفتن به درس پنجم</a></section></main>
+<main id="content">
+<section><video id="v" src="lesson6.mp4" controls playsinline preload="metadata"></video></section>
+<section><p>دو نفر آشپزی خوبی دارند. یکی غذا می‌فروشد، دیگری آشپزی یاد می‌دهد. مهارت یکی است، ولی مدل درآمد فرق می‌کند. لازم نیست همه‌ی راه‌ها را امتحان کنی؛ یکی را پیدا کن که با شرایط تو جور باشد.</p></section>
+<section><h2>پنج مدل رایج</h2><ul><li><b>فروش خدمت:</b> طراحی، ترجمه، تعمیر یا آموزش.</li><li><b>فروش محصول:</b> فیزیکی یا دیجیتال، مثل صنایع دستی یا کتاب الکترونیک.</li><li><b>پورسانت:</b> معرفی محصول دیگران و دریافت سهم از فروش.</li><li><b>اشتراک:</b> مشتری برای استفاده‌ی مداوم، ماهانه پول می‌دهد.</li><li><b>فروش مستقیم تیمی:</b> معرفی و فروش کالا، همراه با آموزش و حمایت از تیم.</li></ul></section>
+<section><h2>سه نمونه‌ی واقعی</h2><ul><li>Netflix از اشتراک درآمد دارد.</li><li>فروشندگان Etsy کارهای دست‌ساز و دیجیتال می‌فروشند.</li><li>Amazon Associates به معرفی‌کنندگان، از خرید واجد شرایط پورسانت می‌دهد.</li></ul><p>هیچ مدلی درآمد تضمینی ندارد. پیش از شروع بپرس: مشتری کیست، چقدر هزینه دارد و پول دقیقاً از کجا می‌آید؟</p></section>
+<section><h2>کدام مدل به شرایط تو نزدیک‌تر است؟</h2>
+<label><input type="radio" name="q"> فروش خدمت</label>
+<label><input type="radio" name="q"> فروش محصول</label>
+<label><input type="radio" name="q"> پورسانت</label>
+<label><input type="radio" name="q"> اشتراک</label>
+<label><input type="radio" name="q"> فروش مستقیم تیمی</label>
+<p id="s">🔒 ویدیو را ببینید و یک گزینه را انتخاب کنید.</p>
+<button id="n" disabled>درس هفتم 🔒</button>
+</section>
+<p style="text-align:center"><a href="lesson5.html">بازگشت به درس پنجم</a></p>
+</main>
+<script>
+var NEXT_READY=false; // بعد از آپلود lesson7.html این را true کنید
+const $=id=>document.getElementById(id),v=$('v'),n=$('n'),s=$('s');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,x){try{localStorage.setItem(k,x)}catch(e){}}
+if(get('map_l5_watched')!=='1'){$('content').style.display='none';$('locked').style.display='block'}
+let watched=get('map_l6_watched')==='1',picked=false,sec=0,last=0;
+function check(){
+ if(!(watched&&picked))return;
+ n.disabled=!NEXT_READY;
+ n.textContent=NEXT_READY?'درس هفتم ←':'درس هفتم';
+ s.textContent=NEXT_READY?'✅ درس هفتم باز شد.':'✅ ثبت شد. درس هفتم به‌زودی اضافه می‌شود.';
+}
+v.addEventListener('timeupdate',()=>{
+ const d=v.currentTime-last;last=v.currentTime;
+ if(d>0&&d<1.5)sec+=d;
+ if(!watched&&v.duration&&sec>=v.duration*0.85){watched=true;set('map_l6_watched','1');check()}
+});
+document.querySelectorAll('[name=q]').forEach(r=>r.onchange=()=>{picked=true;check()});
+n.onclick=()=>location.href='lesson7.html';
+</script>
+</body>
+</html>
