@@ -61,6 +61,9 @@ v.addEventListener('timeupdate',()=>{
 });
 document.querySelectorAll('[name=q]').forEach(r=>r.onchange=()=>{picked=true;check()});
 n.onclick=()=>location.href='lesson7.html';
+const Q=document.querySelectorAll('[name=q]');
+try{const i=localStorage.getItem('map_l6_q');if(i!==null&&Q[i]){Q[i].checked=true;picked=true;check()}}catch(e){}
+Q.forEach((r,i)=>r.addEventListener('change',()=>{try{localStorage.setItem('map_l6_q',i)}catch(e){}}));
 </script>
 </body>
 </html>
