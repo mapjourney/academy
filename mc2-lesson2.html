@@ -3,56 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>درس دوم | اسمارت نت</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<title>اسمارت نت | درس دوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root{--navy:#0a3161;--green:#1f6b45;--mint:#e3f1e8;--bg:#f8f7f3}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f0ec;color:#0f2344;font:17px/2.1 Vazirmatn,Tahoma,sans-serif}
-.w{max-width:640px;margin:auto}
-header{background:#0f2344;color:#fff;text-align:center;padding:28px 20px 40px;border-radius:0 0 32px 32px}
-header p{margin:0 0 18px}
-header h1{font-size:2.2rem;line-height:1.7;margin:0}
-.gold{color:#e8c46a;font-weight:700}
-.logos{display:flex;justify-content:center;gap:24px;margin-bottom:16px}
-.logos img{height:64px;max-width:45%;object-fit:contain;background:#fff;border-radius:12px;padding:8px}
-main{padding:28px 18px 48px}
-h2{font-size:1.3rem;margin:32px 0 12px}
-video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
-.card,label{display:block;background:#fff;border-radius:16px;padding:16px 20px;margin:10px 0}
-.goal{background:#fbf0d4;border-radius:16px;padding:20px;text-align:center}
-label{border:2px solid #fff;cursor:pointer}
-label:has(:checked){border-color:#0f2344}
-fieldset{border:0;padding:0;margin:0}
-.btn{display:block;width:100%;border:0;border-radius:40px;background:#0f2344;color:#fff;font:700 1.1rem Vazirmatn,Tahoma,sans-serif;padding:16px;margin-top:24px;text-align:center;text-decoration:none;cursor:pointer}
-.btn:disabled{background:#8b95a8}
-[hidden]{display:none!important}
-</style>
-<script>try{if(!localStorage.getItem('mc2_l2'))location.replace('mc2-lesson1.html')}catch(x){}</script>
-<style>
-body::before{content:"";position:fixed;inset:0;background:url(logo-smartnet.png) center/70% no-repeat;max-width:100%;opacity:.07;pointer-events:none;z-index:5}
-.letterhead{display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:3px solid #0d5c3a;padding-bottom:12px;margin-bottom:24px;color:#0d5c3a;font-weight:700}
-.letterhead img{height:56px}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:"B Nazanin",Vazirmatn,Tahoma,sans-serif;font-size:19px;line-height:1.9}
+body::before{content:"";position:fixed;inset:0;background:url(logo-smartnet.png) center/min(80vw,460px) no-repeat;opacity:.07;pointer-events:none}
+main{position:relative;max-width:620px;margin:auto;padding:20px 18px 48px}
+header,h1,.sub{text-align:center}
+header img{width:96px}
+h1{font-size:30px;margin:6px 0 0}
+.sub{color:var(--green);margin:0 0 20px;font-size:21px}
+h2{font-size:23px;margin:28px 0 8px;color:var(--green)}
+h2 img{width:28px;vertical-align:middle;margin-left:8px}
+video{display:block;width:100%;max-width:400px;margin:18px auto;border-radius:14px;background:#000}
+.point{background:var(--mint);border-radius:12px;padding:10px 16px;margin:10px 0}
+.lock{border:2px solid var(--navy);border-radius:14px;padding:16px;margin-top:30px;text-align:center}
+label{display:flex;gap:10px;align-items:flex-start;text-align:right}
+input{width:22px;height:22px;margin-top:8px;flex:none;accent-color:var(--green)}
+button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:40px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
-<header><div class="w"><div class="logos"><img src="logo-map.png" alt="MAP" onerror="this.remove()"><img src="logo-smartnet.png" alt="SmartNet" onerror="this.remove()"></div>
-<h1>درس دوم: چرا این مدل را انتخاب کنم؟</h1></div></header>
-<main class="w">
-<div class="letterhead"><img src="logo-smartnet.png" alt="SmartNet"><span>نسل جدید بیزنس آنلاین</span></div>
-<div class="card">محتوای این درس به‌زودی اضافه می‌شود.</div>
-<label><input type="checkbox" id="seen"> این درس را خواندم و می‌خواهم ادامه بدهم.</label>
-<button type="button" class="btn" id="next" disabled>🔒 رفتن به درس سوم</button>
-<a class="btn" href="mc2-lesson1.html">برگشت به درس اول</a>
-<script>
-(function(){
-  var c=document.getElementById("seen"), b=document.getElementById("next");
-  function paint(){ b.disabled=!c.checked; b.textContent=(c.checked?"":"🔒 ")+"رفتن به درس سوم"; }
-  c.addEventListener("change",paint);
-  b.addEventListener("click",function(){ location.href="mc2-lesson3.html"+location.search; });
-  window.addEventListener("pageshow",paint);
-  paint();
-})();
-</script>
+<main>
+<header><img src="logo-smartnet.png" alt="اسمارت نت"></header>
+<h1>درس دوم</h1>
+<p class="sub">چرا این مدل را انتخاب کنم؟</p>
+<p>شیوهٔ کسب‌وکار عوض شده، اما خیلی از ما هنوز با همان راه‌های قدیمی دنبال درآمد هستیم. در این درس می‌بینید کجا ایستاده‌اید و کجا می‌توانید بروید.</p>
+<video src="mc2-lesson2.mp4" controls playsinline preload="metadata"></video>
+<h2><img src="logo-smartnet.png" alt="">سه نکتهٔ این درس</h2>
+<div class="point"><b>جایگاه شما مهم است:</b> کارمند و خویش‌فرما معمولاً با وقت خودشان درآمد می‌سازند، اما صاحب سیستم از کار تیم و سیستم هم بهره می‌گیرد.</div>
+<div class="point"><b>هر عصر اهرم خودش را دارد:</b> دیروز زمین و سرمایه، امروز اطلاعات، زمان و همکاری.</div>
+<div class="point"><b>مسیر کوتاه‌تر کالا:</b> با کم‌شدن واسطه‌ها، بخشی از سود می‌تواند به مصرف‌کننده‌ای برسد که در توزیع شریک است.</div>
+<h2><img src="logo-smartnet.png" alt="">در اسمارت نت</h2>
+<p>خرید دلخواه برای مصرف شخصی، آموزش و هماهنگی تیم با شماست. تولید، حمل، اصالت کالا و پشتیبانی با پلتفرم است. این یک مسیرِ ساختن است و درآمد آن به عملکرد شما و تیمتان بستگی دارد.</p>
+<h2><img src="logo-smartnet.png" alt="">یک لحظه فکر کنید</h2>
+<p>پنج سال دیگر دوست دارید در کدام ربع باشید؟ امروز چه قدمی شما را به آن نزدیک‌تر می‌کند؟</p>
+<section class="lock">
+<label><input type="checkbox" id="ok">ویدیو را کامل دیدم و می‌خواهم بدانم از کجا و چگونه ادامه بدهم.</label>
+<button id="next" disabled>🔒 ورود به درس سوم: چطور ادامه بدهم</button>
+</section>
 </main>
+<script>
+const ok=document.getElementById('ok'),b=document.getElementById('next');
+function sync(){b.disabled=!ok.checked;b.textContent=(ok.checked?'🔓':'🔒')+' ورود به درس سوم: چطور ادامه بدهم'}
+ok.addEventListener('change',sync);sync();
+b.addEventListener('click',()=>location.href='mc2-lesson3.html');
+</script>
 </body>
 </html>
