@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسمارت نت | درس سوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a3161;--green:#1f6b45;--mint:#e3f1e8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f8f7f3;color:var(--navy);font-family:"B Nazanin",Vazirmatn,Tahoma,sans-serif;font-size:19px;line-height:1.9}
+body::before{content:"";position:fixed;inset:0;background:url(logo-smartnet.png) center/min(80vw,460px) no-repeat;opacity:.07;pointer-events:none}
+main{position:relative;max-width:620px;margin:auto;padding:20px 18px 48px}
+header,h1,.sub,.c{text-align:center}
+header img{width:96px}h1{font-size:30px;margin:6px 0 0}.sub{color:var(--green);margin:0 0 20px;font-size:21px}
+h2{font-size:23px;color:var(--green);margin:28px 0 8px}h2 img{width:28px;vertical-align:middle;margin-left:8px}
+.box{background:var(--mint);border-radius:12px;padding:10px 16px;margin:10px 0}
+.card{border:2px solid var(--navy);border-radius:14px;padding:16px;margin-top:24px;background:#fffc}
+.ck{display:flex;gap:10px;align-items:flex-start}.ck input{width:22px;height:22px;margin-top:8px;flex:none}
+input,select,textarea{font:inherit;font-size:17px;width:100%;padding:10px;border:1px solid #b7c9bd;border-radius:10px;background:#fff;color:var(--navy);margin-bottom:12px}
+.ck input{width:22px}.row{display:flex;gap:8px}.ph{direction:ltr}.ph select{width:125px;flex:none}
+button{width:100%;padding:12px;border:0;border-radius:40px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}.er{color:#a11}a{color:var(--green)}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo-smartnet.png" alt="اسمارت نت"></header>
+<h1>درس سوم</h1>
+<p class="sub">چطور ادامه بدهم؟</p>
+<p>حالا با کلیات مدل و دلیل انتخابش آشنا شده‌اید. قدم بعدی، امتحان‌کردن آن در عمل است.</p>
+<h2><img src="logo-smartnet.png" alt="">دورهٔ آزمایشی ۷روزه</h2>
+<div class="box">۷ درس در ۷ روز</div>
+<div class="box">دو درس اول خودکار باز می‌شوند و در ادامه، تیم تخصصی اسمارت نت همراه شماست.</div>
+<div class="box">کسانی که تیم مناسب تشخیص دهد، اتومیشن کامل را دریافت می‌کنند و طبق قوانین اسمارت نت شروع می‌کنند.</div>
+<p>شرکت در دوره کاملاً رایگان و اختیاری است. هزینهٔ آن در سال ۲۰۲۷ از شما دریافت نمی‌شود.</p>
+<p class="c"><b>آسان بگیرید، سخت تلاش کنید.</b></p>
+<div class="card" id="lock"><label class="ck"><input type="checkbox" id="open">مشتاقم دورهٔ ۷روزه را با راهنمایم شروع کنم.</label></div>
+
+<form class="card" id="f" novalidate hidden>
+<h2><img src="logo-smartnet.png" alt="">فرم ثبت‌نام</h2>
+<input id="ref" maxlength="60" placeholder="نام معرف (اجباری)">
+<input id="name" maxlength="80" placeholder="نام و نام خانوادگی">
+<select id="method"><option value="whatsapp">تماس در واتساپ</option><option value="telegram">تماس در تلگرام</option></select>
+<div class="row ph" id="wa"><select id="cc"></select><input id="num" type="tel" placeholder="WhatsApp number"></div>
+<input id="tg" dir="ltr" maxlength="33" placeholder="Telegram ID: @username">
+<div class="row"><select id="date"></select><select id="time"></select></div>
+<textarea id="notes" rows="2" maxlength="400" placeholder="توضیحات (اختیاری)"></textarea>
+<input id="hp" tabindex="-1" autocomplete="off" hidden>
+<label class="ck"><input type="checkbox" id="ok">موافقم مشخصاتم برای معرف ارسال شود و برای پیگیری دوره با من تماس بگیرند.</label>
+<p class="er" id="msg" role="alert"></p>
+<button id="go">ثبت درخواست</button>
+<p class="c">ارتباط مستقیم با ادمین: <a href="https://t.me/pronet9" target="_blank" rel="noopener"><bdi dir="ltr">@pronet9</bdi></a></p>
+</form>
+<div class="card c" id="done" hidden>✓ درخواست شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.</div>
+</main>
+<script>
+const URL_="https://script.google.com/macros/s/AKfycbwpMkU0SK6IcPXGemnZahJ0vr8Zkmb2Ta4nre-rXDbgguFN_OCVXM_3uj80bhaySaId/exec";
+const $=i=>document.getElementById(i);
+const RE=/^[A-Za-z0-9_]{3,32}$/;
+function clean(v){v=String(v||"").trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i,"").replace(/^@/,"");return /^[\d\s()+\-.]+$/.test(v)?v.replace(/\D/g,""):v}
+let ref="";
+try{const q=clean(new URLSearchParams(location.search).get("ref"));if(RE.test(q))localStorage.setItem("bioony_ref",q);ref=localStorage.getItem("bioony_ref")||""}catch(e){}
+[["IR",98],["TR",90],["AE",971],["IQ",964],["SY",963],["AF",93],["DE",49],["NL",31],["GB",44],["US/CA",1],["SE",46],["FR",33],["AT",43],["CH",41],["BE",32],["IT",39],["ES",34],["NO",47],["DK",45],["SA",966],["QA",974],["KW",965],["OM",968],["AZ",994],["AM",374],["GE",995],["RU",7],["AU",61],["MY",60]].forEach(c=>$("cc").add(new Option(c[0]+" +"+c[1],c[1])));
+const df=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",day:"numeric",month:"long"});
+$("date").add(new Option("روز گفت‌وگو",""));
+for(let i=0;i<30;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);$("date").add(new Option(df.format(d),d.toISOString().slice(0,10)))}
+for(let h=9;h<=22;h++){const v=String(h).padStart(2,"0")+":00";$("time").add(new Option("ساعت "+v.replace(/\d/g,n=>"۰۱۲۳۴۵۶۷۸۹"[n]),v,h===18,h===18))}
+$("open").onchange=e=>{$("f").hidden=!e.target.checked;if(e.target.checked)$("f").scrollIntoView({behavior:"smooth"})};
+$("method").onchange=()=>{const t=$("method").value==="telegram";$("wa").hidden=t};
+const err=t=>$("msg").textContent=t;
+$("f").onsubmit=async e=>{
+e.preventDefault();err("");
+if($("hp").value)return;
+const refName=$("ref").value.trim(),name=$("name").value.trim(),method=$("method").value,date=$("date").value;
+if(refName.length<2)return err("لطفاً نام معرف را بنویسید.");
+if(name.length<2)return err("لطفاً نام خود را بنویسید.");
+let contact;
+if(method==="whatsapp"){const n=$("num").value.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"").replace(/^0+/,"");if(n.length<6||n.length>14)return err("شماره واتساپ معتبر نیست.");contact="+"+$("cc").value+n}
+else{const u=$("tg").value.trim().replace(/^@/,"");if(!/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u))return err("آیدی تلگرام معتبر نیست.");contact="@"+u}
+const tgId=$("tg").value.trim().replace(/^@/,"");
+if(method==="whatsapp"&&tgId&&!/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(tgId))return err("آیدی تلگرام معتبر نیست.");
+if(!date)return err("لطفاً روز گفت‌وگو را انتخاب کنید.");
+if(!$("ok").checked)return err("برای ادامه، تیک موافقت را بزنید.");
+const p={sid:Date.now()+"-"+Math.random().toString(36).slice(2),lang:"fa",refName,refId:RE.test(ref)?ref:"",name,method,contact,date,dateLabel:$("date").selectedOptions[0].text,hour:$("time").value,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,notes:"[دورهٔ اسمارت نت] "+(method==="whatsapp"&&tgId?"تلگرام: @"+tgId+" | ":"")+$("notes").value.trim(),consent:true,page:location.pathname};
+$("go").disabled=true;
+try{const j=await(await fetch(URL_,{method:"POST",body:JSON.stringify(p)})).json();if(!j.ok)throw 0;$("f").hidden=$("lock").hidden=true;$("done").hidden=false}
+catch(x){$("go").disabled=false;$("msg").innerHTML='ارسال نشد. دوباره تلاش کنید یا <a href="https://t.me/pronet9">به ادمین پیام دهید</a>.'}
+};
+</script>
+</body>
+</html>

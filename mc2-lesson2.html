@@ -40,7 +40,19 @@ body::before{content:"";position:fixed;inset:0;background:url(logo-smartnet.png)
 <main class="w">
 <div class="letterhead"><img src="logo-smartnet.png" alt="SmartNet"><span>نسل جدید بیزنس آنلاین</span></div>
 <div class="card">محتوای این درس به‌زودی اضافه می‌شود.</div>
+<label><input type="checkbox" id="seen"> این درس را خواندم و می‌خواهم ادامه بدهم.</label>
+<button type="button" class="btn" id="next" disabled>🔒 رفتن به درس سوم</button>
 <a class="btn" href="mc2-lesson1.html">برگشت به درس اول</a>
+<script>
+(function(){
+  var c=document.getElementById("seen"), b=document.getElementById("next");
+  function paint(){ b.disabled=!c.checked; b.textContent=(c.checked?"":"🔒 ")+"رفتن به درس سوم"; }
+  c.addEventListener("change",paint);
+  b.addEventListener("click",function(){ location.href="mc2-lesson3.html"+location.search; });
+  window.addEventListener("pageshow",paint);
+  paint();
+})();
+</script>
 </main>
 </body>
 </html>
