@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقدمه | مینی‌دوره دوم اسمارت نت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f0ec;color:#0f2344;font:17px/2.1 Vazirmatn,Tahoma,sans-serif}
+.w{max-width:640px;margin:auto}
+header{background:#0f2344;color:#fff;text-align:center;padding:28px 20px 40px;border-radius:0 0 32px 32px}
+header p{margin:0 0 18px}
+header h1{font-size:2.2rem;line-height:1.7;margin:0}
+.gold{color:#e8c46a;font-weight:700}
+.logos{display:flex;justify-content:center;gap:24px;margin-bottom:16px}
+.logos img{height:64px;max-width:45%;object-fit:contain;background:#fff;border-radius:12px;padding:8px}
+main{padding:28px 18px 48px}
+h2{font-size:1.3rem;margin:32px 0 12px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
+.card,label{display:block;background:#fff;border-radius:16px;padding:16px 20px;margin:10px 0}
+.goal{background:#fbf0d4;border-radius:16px;padding:20px;text-align:center}
+label{border:2px solid #fff;cursor:pointer}
+label:has(:checked){border-color:#0f2344}
+fieldset{border:0;padding:0;margin:0}
+.btn{display:block;width:100%;border:0;border-radius:40px;background:#0f2344;color:#fff;font:700 1.1rem Vazirmatn,Tahoma,sans-serif;padding:16px;margin-top:24px;text-align:center;text-decoration:none;cursor:pointer}
+.btn:disabled{background:#8b95a8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logos"><img src="logo-map.png" alt="MAP" onerror="this.remove()"><img src="logo-smartnet.png" alt="SmartNet" onerror="this.remove()"></div>
+<p class="gold" dir="ltr">Mutual Advancement Partnership</p>
+<p>مشارکت برای پیشرفت متقابل</p>
+<p>Online Business Academy<br>آکادمی کسب‌وکار آنلاین</p>
+<p class="gold" dir="ltr">MINI COURSE 02</p>
+<h1>اسمارت نت<br>نسل جدید بیزنس آنلاین</h1></div></header>
+<main class="w">
+<h2>خوش آمدید!</h2>
+<p>همین که تا اینجا آمده‌اید، یعنی برای خودتان و آینده‌تان ارزش قائلید. تبریک!</p>
+<p>در سراسر جهان نزدیک به ۱۰۰ میلیون نفر به شکل‌های مختلف در فروش مستقیم فعال‌اند. شما حالا با شکل تازه‌ای از آن در فضای آنلاین آشنا می‌شوید.</p>
+<video controls playsinline preload="metadata" src="moghadameh.mp4"></video>
+<h2>در این دوره چه موضوعاتی را می‌بینید؟</h2>
+<div class="card"><b>درس اول:</b> کلیات طرح بیزنس آنلاین</div>
+<div class="card"><b>درس دوم:</b> چرا این مدل را انتخاب کنم؟</div>
+<div class="card"><b>درس سوم:</b> چطور ادامه بدهم؟</div>
+<div class="goal"><h2 style="margin-top:0">دوره آزمایشی ۷ روزه</h2>
+<p>شرکت در دوره آزمایشی مینی‌دوره دوم کاملاً رایگان و اختیاری است. هدف ما ارائه ایده‌های بیزنس آنلاین به مردم سراسر جهان است.</p>
+<p>در خیلی از شرکت‌ها این دوره ۲۰۰ دلار ارزش‌گذاری می‌شود، اما ما برای سال ۲۰۲۷ این هزینه را دریافت نمی‌کنیم. این مبلغ مربوط به دوره آزمایشی و هزینه اتومیشن است که تیم تخصصی از دریافت آن صرف‌نظر می‌کند.</p>
+<p><b>بیایید با دوره آزمایشی ۷ روزه، مسیر جدید تجارت را یاد بگیریم و شروع کنیم!</b></p></div>
+<form id="quiz"><fieldset><legend><h2>چقدر آماده‌اید خودتان را به‌روز کنید؟</h2></legend>
+<label><input type="radio" name="a"> روزی چند ساعت وقت می‌گذارم و یاد می‌گیرم</label>
+<label><input type="radio" name="a"> کنجکاوم، ولی هنوز سؤال دارم</label>
+<label><input type="radio" name="a"> فعلاً می‌خواهم بیشتر بشناسم</label>
+</fieldset><button class="btn" id="go" disabled>🔒 پاسخ دهید تا درس اول باز شود</button></form>
+<a class="btn" id="next" href="mc2-lesson1.html" hidden>شروع درس اول</a>
+<script>
+const f=document.getElementById('quiz'),go=document.getElementById('go'),next=document.getElementById('next');
+function show(){go.hidden=true;next.hidden=false}
+f.onchange=()=>{go.disabled=false;go.textContent='پاسخ دادم، درس اول را باز کن'};
+f.onsubmit=e=>{e.preventDefault();try{localStorage.setItem('mc2_l1','1')}catch(x){}show()};
+try{if(localStorage.getItem('mc2_l1'))show()}catch(x){}
+</script>
+</main>
+</body>
+</html>
